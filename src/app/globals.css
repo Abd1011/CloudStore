@@ -67,7 +67,8 @@ body {
 }
 
 /* Corner bracket hacker accents */
-.corner-bracket {
+/* :where() has zero specificity, so Tailwind "absolute"/"fixed" still win */
+:where(.corner-bracket) {
   position: relative;
 }
 .corner-bracket::before {
