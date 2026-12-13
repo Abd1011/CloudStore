@@ -11,7 +11,7 @@ export async function GET(
     const password = searchParams.get('pwd');
     const isDownload = searchParams.get('download') === 'true';
 
-    const result = getShareByToken(token);
+    const result = await getShareByToken(token);
     if (!result) {
       return NextResponse.json({ error: 'Shared link expired or does not exist' }, { status: 404 });
     }
@@ -39,7 +39,7 @@ export async function GET(
       if (!share.allowDownload) {
         return NextResponse.json({ error: 'Downloads are disabled for this shared link' }, { status: 403 });
       }
-      incrementDownloadCount(token);
+      await incrementDownloadCount(token);
     }
 
     return NextResponse.json({

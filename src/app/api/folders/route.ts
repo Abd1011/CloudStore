@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const folders = getFolders(user.id);
+    const folders = await getFolders(user.id);
     return NextResponse.json({ folders });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       color: color || '#3B82F6',
     };
 
-    addFolder(newFolder);
+    await addFolder(newFolder);
     return NextResponse.json({ folder: newFolder, success: true });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';
@@ -63,7 +63,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Folder id is required' }, { status: 400 });
     }
 
-    const success = deleteFolder(id, user.id);
+    const success = await deleteFolder(id, user.id);
     return NextResponse.json({ success });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';

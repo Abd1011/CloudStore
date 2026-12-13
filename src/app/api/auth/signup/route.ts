@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user already exists
-    const existing = getUserByEmail(email);
+    const existing = await getUserByEmail(email);
     if (existing) {
       return NextResponse.json(
         { error: 'An account with this email already exists' },
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     // Hash password & create user
     const passwordHash = await hashPassword(password);
-    const user = createUser({
+    const user = await createUser({
       name,
       email,
       passwordHash,

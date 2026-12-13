@@ -17,12 +17,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Ensure the file belongs to this user
-    const file = getFileById(fileId, user.id);
+    const file = await getFileById(fileId, user.id);
     if (!file) {
       return NextResponse.json({ error: 'File not found or unauthorized' }, { status: 404 });
     }
 
-    const share = createShareLink({
+    const share = await createShareLink({
       userId: user.id,
       fileId,
       expiresInHours: expiresInHours ? Number(expiresInHours) : null,

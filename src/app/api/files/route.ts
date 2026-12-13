@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     const isTrash = searchParams.get('trash') === 'true' ? true : false;
     const search = searchParams.get('search') || undefined;
 
-    const files = getFiles(user.id, {
+    const files = await getFiles(user.id, {
       folderId: folderId === 'all' || folderId === undefined ? undefined : folderId === 'root' ? null : folderId,
       mediaType,
       isFavorite,
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       search,
     });
 
-    const stats = getStorageStats(user.id);
+    const stats = await getStorageStats(user.id);
 
     return NextResponse.json({ files, stats, user });
   } catch (err: unknown) {
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
         metadata,
       };
 
-      addFile(newFile);
+      await addFile(newFile);
       return NextResponse.json({ file: newFile, success: true });
     }
 
@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
       storageProvider: storageConfig.provider === 'local' ? 'local' : 's3',
     };
 
-    addFile(newFile);
+    await addFile(newFile);
     return NextResponse.json({ file: newFile, success: true });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';

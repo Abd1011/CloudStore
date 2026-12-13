@@ -14,7 +14,7 @@ export async function GET(
     }
 
     const { id } = await params;
-    const file = getFileById(id, user.id);
+    const file = await getFileById(id, user.id);
     if (!file) {
       return NextResponse.json({ error: 'File not found' }, { status: 404 });
     }
@@ -45,7 +45,7 @@ export async function PATCH(
     if (folderId !== undefined) updates.folderId = folderId === 'root' ? null : folderId;
     if (isTrash !== undefined) updates.isTrash = isTrash;
 
-    const updated = updateFile(id, user.id, updates);
+    const updated = await updateFile(id, user.id, updates);
     if (!updated) {
       return NextResponse.json({ error: 'File not found or unauthorized' }, { status: 404 });
     }
@@ -71,7 +71,7 @@ export async function DELETE(
     const { searchParams } = new URL(request.url);
     const permanent = searchParams.get('permanent') === 'true';
 
-    const file = getFileById(id, user.id);
+    const file = await getFileById(id, user.id);
     if (!file) {
       return NextResponse.json({ error: 'File not found or unauthorized' }, { status: 404 });
     }
@@ -80,7 +80,7 @@ export async function DELETE(
       await deleteFileFromStorage(file.s3Key, file.storageProvider);
     }
 
-    const success = deleteFile(id, user.id, permanent);
+    const success = await deleteFile(id, user.id, permanent);
     return NextResponse.json({ success, permanent });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error';

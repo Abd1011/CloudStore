@@ -5,9 +5,15 @@ import { NextRequest } from 'next/server';
 import { SafeUser } from './types';
 import { getUserById } from './db';
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'cloudstore-secret-super-secure-key-2026-media'
-);
+// With a real database the fallback secret (public in this repo) must never be used,
+// or anyone could forge a login. It stays available for local file-storage development.
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret && process.env.MONGODB_URI) {
+    throw new Error('JWT_SECRET must be set when MONGODB_URI is set');
+  }
+  return new TextEncoder().encode(secret || 'cloudstore-secret-super-secure-key-2026-media');
+}
 
 export const COOKIE_NAME = 'cloudstore_session';
 
@@ -28,7 +34,7 @@ export async function createSessionToken(payload: {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('30d')
-    .sign(JWT_SECRET);
+    .sign(getJwtSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<{
@@ -37,7 +43,7 @@ export async function verifySessionToken(token: string): Promise<{
   name: string;
 } | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as { userId: string; email: string; name: string };
   } catch {
     return null;
@@ -76,7 +82,7 @@ export async function getAuthenticatedUser(request?: NextRequest | Request): Pro
   const session = await verifySessionToken(token);
   if (!session?.userId) return null;
 
-  const user = getUserById(session.userId);
+  const user = await getUserById(session.userId);
   if (!user) return null;
 
   // Return safe user without passwordHash
