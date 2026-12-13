@@ -75,9 +75,9 @@ export function Navbar({
     : 'U';
 
   return (
-    <header className="h-16 px-4 lg:px-8 border-b border-slate-800/80 bg-[#060a17]/80 backdrop-blur-2xl flex items-center justify-between gap-4 sticky top-0 z-30">
+    <header className="h-16 shrink-0 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#060a17]/80 backdrop-blur-2xl flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
       {/* Left: Mobile Toggle & Spotlight Search */}
-      <div className="flex items-center gap-3 flex-1 max-w-xl">
+      <div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0 max-w-xl">
         <button
           onClick={onOpenMobileSidebar}
           className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 lg:hidden"
@@ -88,17 +88,17 @@ export function Navbar({
         {/* Global Search Bar with Ctrl+K trigger */}
         <div
           onClick={onOpenCommandPalette}
-          className="relative flex-1 group cursor-pointer"
+          className="relative flex-1 min-w-0 group cursor-pointer"
         >
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400/80 group-hover:text-cyan-300 transition-colors pointer-events-none" />
           <input
             type="text"
             readOnly
             value={searchQuery}
-            placeholder="Search vault or press Ctrl+K..."
-            className="w-full pl-10 pr-16 py-2 bg-slate-900/60 border border-slate-800/80 group-hover:border-cyan-500/40 rounded-xl text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none transition-all cursor-pointer"
+            placeholder="Search vault..."
+            className="w-full pl-10 pr-3 sm:pr-14 py-2 bg-slate-900/60 border border-slate-800/80 group-hover:border-cyan-500/40 rounded-xl text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none transition-all cursor-pointer"
           />
-          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-[10px] font-mono text-slate-400">
+          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-[10px] font-mono text-slate-400">
             <Command className="w-3 h-3" />
             <span>K</span>
           </div>
@@ -106,9 +106,9 @@ export function Navbar({
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-2 lg:gap-3">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
         {/* System Telemetry Pill (Hacker style) */}
-        <div className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] font-mono text-slate-400">
+        <div className="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] font-mono text-slate-400">
           <Radio className="w-3 h-3 text-emerald-400 animate-pulse" />
           <span>VAULT::ONLINE</span>
           <span className="text-slate-600">|</span>
@@ -130,14 +130,14 @@ export function Navbar({
               isCloud ? 'bg-cyan-400 animate-pulse' : 'bg-emerald-400'
             }`}
           />
-          <span className="uppercase tracking-wider font-semibold text-[11px]">
+          <span className="hidden xl:inline whitespace-nowrap uppercase tracking-wider font-semibold text-[11px]">
             {isCloud ? `${storageProvider} Cloud` : 'Local Storage'}
           </span>
           <Settings className="w-3.5 h-3.5 opacity-60" />
         </button>
 
         {/* View Mode Toggle */}
-        <div className="flex items-center bg-slate-900/80 p-1 rounded-xl border border-slate-800/80">
+        <div className="hidden min-[360px]:flex items-center bg-slate-900/80 p-1 rounded-xl border border-slate-800/80">
           <button
             onClick={() => onViewModeChange('grid')}
             className={`p-1.5 rounded-lg transition-all ${
@@ -165,7 +165,7 @@ export function Navbar({
         {/* Upload Media Button */}
         <button
           onClick={onOpenUpload}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
         >
           <Upload className="w-4 h-4 stroke-[2.5]" />
           <span className="hidden sm:inline uppercase tracking-wide">Upload</span>
@@ -183,7 +183,7 @@ export function Navbar({
             <span className="font-medium text-slate-200 hidden md:inline max-w-[100px] truncate">
               {user?.name || 'Account'}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+            <ChevronDown className="hidden sm:block w-3.5 h-3.5 text-slate-500" />
           </button>
 
           {showUserMenu && (

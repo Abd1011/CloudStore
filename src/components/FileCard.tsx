@@ -305,7 +305,7 @@ export function FileCard({
           </span>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono text-slate-500">
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 whitespace-nowrap text-[11px] font-mono text-slate-500">
           <span>{formatBytes(file.size)}</span>
           <span>{formatDate(file.createdAt)}</span>
         </div>

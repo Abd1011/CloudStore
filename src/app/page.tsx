@@ -339,7 +339,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#040711]">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#040711]">
       {/* Sidebar Navigation */}
       <Sidebar
         currentCategory={currentCategory}
@@ -381,9 +381,9 @@ export default function Dashboard() {
         />
 
         {/* Action Header & Breadcrumb Bar */}
-        <div className="px-6 py-4 border-b border-slate-800/80 bg-[#070b18]/60 backdrop-blur-xl flex flex-wrap items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 lg:px-8 py-4 border-b border-slate-800/80 bg-[#070b18]/60 backdrop-blur-xl flex flex-wrap items-center justify-between gap-4">
           {/* Breadcrumb / Title */}
-          <div className="flex items-center gap-2 text-xs font-mono">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-mono">
             <button
               onClick={() => {
                 setSelectedFolderId(null);
@@ -419,7 +419,7 @@ export default function Dashboard() {
               </>
             )}
 
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 ml-1">
+            <span className="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 ml-1">
               {sortedFiles.length} FILES
             </span>
           </div>
@@ -483,7 +483,7 @@ export default function Dashboard() {
 
         {/* Multi-Selection Sticky Action Bar */}
         {selectedFileIds.length > 0 && (
-          <div className="px-6 py-2.5 bg-cyan-950/40 border-b border-cyan-500/30 backdrop-blur-xl flex items-center justify-between font-mono animate-in slide-in-from-top-2 duration-150">
+          <div className="px-4 sm:px-6 lg:px-8 py-2.5 gap-2 flex-wrap bg-cyan-950/40 border-b border-cyan-500/30 backdrop-blur-xl flex items-center justify-between font-mono animate-in slide-in-from-top-2 duration-150">
             <div className="flex items-center gap-3">
               <span className="text-xs font-medium text-cyan-300">
                 [BATCH] {selectedFileIds.length} item{selectedFileIds.length > 1 ? 's' : ''} marked
@@ -517,59 +517,59 @@ export default function Dashboard() {
         )}
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
           {/* Dashboard Telemetry Overview Cards (Hacker Minimalist) */}
           {currentCategory === 'all' && !selectedFolderId && !searchQuery && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-in fade-in duration-300">
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 animate-in fade-in duration-300">
               {/* Telemetry Card 1 */}
-              <div className="p-4 rounded-2xl bg-[#080d1e]/80 border border-cyan-500/20 cyber-card flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+              <div className="p-3 sm:p-4 rounded-2xl bg-[#080d1e]/80 border border-cyan-500/20 cyber-card flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono uppercase sm:tracking-wider text-slate-500 mb-1 break-all">
                     TOTAL_OBJECTS
                   </div>
                   <div className="text-xl font-bold font-mono text-white">
                     {stats?.fileCount || 0}
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="hidden sm:flex shrink-0 w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 items-center justify-center text-cyan-400">
                   <Layers className="w-5 h-5" />
                 </div>
               </div>
 
               {/* Telemetry Card 2 */}
-              <div className="p-4 rounded-2xl bg-[#080d1e]/80 border border-emerald-500/20 cyber-card flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+              <div className="p-3 sm:p-4 rounded-2xl bg-[#080d1e]/80 border border-emerald-500/20 cyber-card flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono uppercase sm:tracking-wider text-slate-500 mb-1 break-all">
                     VAULT_USAGE
                   </div>
                   <div className="text-xl font-bold font-mono text-white">
                     {formatBytes(stats?.usedBytes || 0)}
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <div className="hidden sm:flex shrink-0 w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 items-center justify-center text-emerald-400">
                   <Activity className="w-5 h-5" />
                 </div>
               </div>
 
               {/* Telemetry Card 3 */}
-              <div className="p-4 rounded-2xl bg-[#080d1e]/80 border border-purple-500/20 cyber-card flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+              <div className="p-3 sm:p-4 rounded-2xl bg-[#080d1e]/80 border border-purple-500/20 cyber-card flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono uppercase sm:tracking-wider text-slate-500 mb-1 break-all">
                     ACTIVE_DIRECTORIES
                   </div>
                   <div className="text-xl font-bold font-mono text-white">
                     {folders.length}
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <div className="hidden sm:flex shrink-0 w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 items-center justify-center text-purple-400">
                   <FolderIcon className="w-5 h-5" />
                 </div>
               </div>
 
               {/* Telemetry Card 4 */}
-              <div className="p-4 rounded-2xl bg-[#080d1e]/80 border border-amber-500/20 cyber-card flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+              <div className="p-3 sm:p-4 rounded-2xl bg-[#080d1e]/80 border border-amber-500/20 cyber-card flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono uppercase sm:tracking-wider text-slate-500 mb-1 break-all">
                     SECURITY_STATUS
                   </div>
                   <div className="text-xs font-bold font-mono text-emerald-400 flex items-center gap-1.5 mt-1">
@@ -577,7 +577,7 @@ export default function Dashboard() {
                     <span>ENCRYPTED</span>
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                <div className="hidden sm:flex shrink-0 w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 items-center justify-center text-amber-400">
                   <FileCheck className="w-5 h-5" />
                 </div>
               </div>
