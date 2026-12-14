@@ -3,6 +3,7 @@ import path from 'path';
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { StorageConfig } from './types';
+import { saveUpload, deleteUpload } from './uploads-mongo';
 
 // Default storage directory for local fallback
 import os from 'os';
@@ -122,6 +123,10 @@ export async function getPresignedUploadUrl(
  */
 export async function deleteFileFromStorage(key: string, provider: string): Promise<boolean> {
   if (provider === 'local') {
+    if (process.env.MONGODB_URI) {
+      await deleteUpload(key);
+      return true;
+    }
     const filePath = path.join(UPLOAD_DIR, key);
     if (fs.existsSync(filePath)) {
       try {
@@ -158,8 +163,11 @@ export async function saveFileLocally(
   buffer: Buffer,
   filename: string
 ): Promise<{ url: string; key: string }> {
-  const filePath = path.join(UPLOAD_DIR, filename);
-  await fs.promises.writeFile(filePath, buffer);
+  if (process.env.MONGODB_URI) {
+    await saveUpload(buffer, filename);
+  } else {
+    await fs.promises.writeFile(path.join(UPLOAD_DIR, filename), buffer);
+  }
   return {
     url: `/uploads/${encodeURIComponent(filename)}`,
     key: filename,

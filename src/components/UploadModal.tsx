@@ -165,6 +165,10 @@ export function UploadModal({
             body: formData,
           });
 
+          if (res.status === 413) {
+            throw new Error('Files over 4 MB need cloud storage (R2 or S3)');
+          }
+
           if (!res.ok) {
             const err = await res.json();
             throw new Error(err.error || 'Server upload failed');

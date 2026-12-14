@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getFiles, addFile, getStorageStats } from '@/lib/db';
 import { getMediaTypeFromMime, sanitizeFilename } from '@/lib/utils';
-import { saveFileLocally, getStorageConfig } from '@/lib/storage';
+import { saveFileLocally } from '@/lib/storage';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { MediaFile } from '@/lib/types';
 
@@ -88,6 +88,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
     }
 
+    // Vercel rejects request bodies over 4.5 MB
+    if (process.env.VERCEL && file.size > 4 * 1024 * 1024) {
+      return NextResponse.json({ error: 'Files over 4 MB need cloud storage (R2 or S3)' }, { status: 413 });
+    }
+
     const originalName = file.name;
     const cleanName = sanitizeFilename(originalName);
     const uniqueFilename = `${user.id}_${Date.now()}_${cleanName}`;
@@ -95,8 +100,6 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(bytes);
 
     const saved = await saveFileLocally(buffer, uniqueFilename);
-    const storageConfig = getStorageConfig();
-
     const newFile: MediaFile = {
       id: 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7),
       userId: user.id,
@@ -112,7 +115,7 @@ export async function POST(request: NextRequest) {
       updatedAt: new Date().toISOString(),
       isFavorite: false,
       isTrash: false,
-      storageProvider: storageConfig.provider === 'local' ? 'local' : 's3',
+      storageProvider: 'local', // saved by this server, not in the cloud bucket
     };
 
     await addFile(newFile);

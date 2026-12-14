@@ -40,7 +40,7 @@ async function seedDemoData(db: Db) {
   await insert('users', seed.users); // last, so an interrupted seed is retried
 }
 
-function getDb(): Promise<Db> {
+export function getDb(): Promise<Db> {
   if (!globalForMongo.cloudstoreDb) {
     globalForMongo.cloudstoreDb = connect().catch(err => {
       globalForMongo.cloudstoreDb = undefined; // retry on the next request
