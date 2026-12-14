@@ -50,6 +50,12 @@ export async function POST(request: NextRequest) {
       const body = await request.json();
       const { name, originalName, size, mimeType, url, s3Key, folderId, metadata } = body;
 
+      // Only accept objects from this user's own folder, otherwise someone could
+      // register another user's file and then delete it
+      if (typeof s3Key !== 'string' || !s3Key.startsWith(`uploads/${user.id}/`)) {
+        return NextResponse.json({ error: 'Invalid storage key' }, { status: 400 });
+      }
+
       const newFile: MediaFile = {
         id: 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7),
         userId: user.id,

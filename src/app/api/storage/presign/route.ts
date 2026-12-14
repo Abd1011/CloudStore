@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorageConfig, getPresignedUploadUrl } from '@/lib/storage';
 import { sanitizeFilename } from '@/lib/utils';
+import { getAuthenticatedUser } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
+    const user = await getAuthenticatedUser(request);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized. Please log in.' }, { status: 401 });
+    }
+
     const config = getStorageConfig();
 
-    if (config.provider === 'local') {
+    // The demo login is public, so it never gets direct access to the cloud bucket
+    if (config.provider === 'local' || user.email === 'demo@cloudstore.io') {
       return NextResponse.json({
         available: false,
         provider: 'local',
@@ -25,7 +32,7 @@ export async function POST(request: NextRequest) {
     }
 
     const cleanName = sanitizeFilename(filename);
-    const key = `uploads/${Date.now()}_${cleanName}`;
+    const key = `uploads/${user.id}/${Date.now()}_${cleanName}`;
 
     const presigned = await getPresignedUploadUrl(key, contentType, config);
     if (!presigned) {

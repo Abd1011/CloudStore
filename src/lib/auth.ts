@@ -89,3 +89,14 @@ export async function getAuthenticatedUser(request?: NextRequest | Request): Pro
   const { passwordHash: _, ...safeUser } = user;
   return safeUser;
 }
+
+/**
+ * Storage settings apply to the whole app, so only the owner may change them.
+ * Set ADMIN_EMAIL to the owner's account email. Without it, changes are allowed
+ * only in local development.
+ */
+export function isStorageAdmin(user: SafeUser): boolean {
+  const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+  if (adminEmail) return user.email.toLowerCase() === adminEmail;
+  return !process.env.MONGODB_URI && !process.env.VERCEL;
+}
